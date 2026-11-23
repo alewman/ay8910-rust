@@ -268,7 +268,8 @@ fn test_the_noise_register_repeats_after_131071_steps() {
     let mut chip = PSG::with_record(AY8910, false);
     chip.noise_register = 1;
     let mut seen = 0u32;
-    loop {
+    // Python's loop is unbounded; bounded here so that a broken register fails, not hangs.
+    while seen <= 1 << 17 {
         chip.shift_noise();
         seen += 1;
         if chip.noise_register == 1 {

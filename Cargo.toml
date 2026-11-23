@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 [package]
 name = "ay8910-rust"
 version = "0.1.0"
