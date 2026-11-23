@@ -25,7 +25,7 @@ impl Rng {
 
 /// Writes to every register with sound: short periods, envelope volumes, the shape rewritten.
 fn stream(seed: u64) -> Vec<(u64, u8, u8)> {
-    let mut rng = Rng(seed * 0x9E37_79B9_7F4A_7C15 + 1);
+    let mut rng = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15).wrapping_add(1));
     (0..3000)
         .map(|_| {
             let register = rng.below(16) as u8;
