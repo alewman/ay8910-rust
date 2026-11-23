@@ -26,8 +26,8 @@ famicom-python's `cartridge/sunsoft.py` (mapper 69), MIT.
 
 - No other emulator's or model's source: not MAME's `ay8910.cpp` (its facts reach this
   crate only through ay8910-python's prose and citations), not lvd's AY-3-8910 Verilog, not
-  YM2203-LLE, nothing of Nuked, not emu-tools-gpl's tool bodies, nothing under
-  `/data/backup/nuked-derived/` or any `zzz-*` archive.
+  YM2203-LLE, nothing of Nuked, not emu-tools-gpl's tool bodies, nothing of the
+  family's archived Nuked-derived cores or any `zzz-*` archive.
 - No closed-box referee was run. ay8910-python's `reference/` directory (its fetched judges
   and documents) is not in the pinned clone and was not opened. This crate is judged against
   ay8910-python's own outputs only.
