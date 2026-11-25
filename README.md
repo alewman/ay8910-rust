@@ -124,4 +124,5 @@ cargo run --release --example speed   # 261 x real time polled (the 5B), 77 x th
 
 MIT (`LICENSE`), like the reference. `src/variants.rs` carries ayumi's MIT notice
 (Copyright (c) Peter Sovietov) beside `DAC_YM_MEASURED`, its YM2149 table used as data, as
-ay8910-python does; Matthew Westcott's AY voltages are public domain, cited there.
+ay8910-python does; Matthew Westcott's AY voltages are public domain, cited there. The
+notice and the credits are also in [NOTICE.md](NOTICE.md).

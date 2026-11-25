@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+// DAC_YM_MEASURED is ayumi's YM_dac_table (Peter Sovietov, MIT): notice beside it and in NOTICE.md.
 //! The parts built around the PSG engine, and their DAC curves.
 //!
 //! What differs between General Instrument's AY-3-8910, 8912 and 8913, Yamaha's

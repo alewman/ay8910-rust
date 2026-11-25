@@ -51,3 +51,33 @@ famicom-python's `cartridge/sunsoft.py` (mapper 69), MIT.
 
 MIT, like ay8910-python. Every file carries `SPDX-License-Identifier: MIT` (the vendored
 JSON and trace files, which cannot hold a comment, are covered by `LICENSE` and this page).
+
+## Audit of 2026-11-25 (the pass families.md names as owed)
+
+By the method of emulator-lineage `docs/provenance-audit-2026-11.md`, judged from this
+repository's code, docs and history (no GPL source opened; ay8910-python's re-audit of the
+same day covers the reference).
+
+| Piece | Where it came from | Licence | Verdict |
+| --- | --- | --- | --- |
+| `src/chip.rs`, `src/variants.rs`, `src/conformance.rs`, the binary | ay8910-python `a3bb485`, transcribed (table above) | MIT | **clean** |
+| `DAC_YM_MEASURED` in `src/variants.rs` | ayumi's `YM_dac_table`, through the reference | MIT (Peter Sovietov) | **cite**: notice beside the table, a second header line naming it (added 2026-11-25), NOTICE.md (added 2026-11-25) |
+| `DAC_AY_MEASURED`, `WESTCOTT_VOLTS` | Matthew Westcott's voltages, through the reference | public domain | **clean** (credited in NOTICE.md) |
+| Prose citing MAME's `ay8910.cpp` (register widths, the noise register, the read after an address byte), and one seeded fault named after MAME's envelope | the reference's citations of its hardware statements; MAME not read for this crate | BSD-3-Clause (both files' `license:` lines, per the reference's audit) | **clean**: facts, credited in NOTICE.md |
+| Prose naming lvd's model and the YM2203 die model as closed boxes (`src/chip.rs`, `src/variants.rs`, README) | the reference's closed-box results, named as such | the models are GPL; nothing of them here | **clean** |
+| `tests/conformance/*.json`, `*.trace` | ay8910-python's examples, copied unchanged | MIT | **clean** |
+| tests, scripts, examples, CI | own, or transcribed from the reference's | MIT | **clean** |
+
+**Sources against sources.md:** ay8910-python (family, MIT); ayumi, MAME `ay8910.cpp`/`.h`
+and Westcott's voltages through it (rows added to sources.md on 2026-11-25); the two GPL
+die models named only as the reference's closed boxes (rows present: closed box only); no
+source is fetched by this crate except ay8910-python itself (`scripts/fetch_ay8910python.sh`).
+
+**History:** five commits (`6566e86` .. `9b670a7`, 2026-11-23). No third-party file, GPL
+licence text or file-and-line citation of GPL code was ever added or deleted; `external/`
+(the pinned clone and its venv) and `trash/` are git-ignored and never committed.
+
+**Licence files and headers:** LICENSE (MIT) present; every code, test, script and CI file
+carries `SPDX-License-Identifier: MIT` (0 missing, checked 2026-11-25); NOTICE.md added.
+
+**Counts:** clean 6, cite 1, rewrite 0, unclear 0. Nothing for Aubrey to decide here.
