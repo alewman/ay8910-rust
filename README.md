@@ -1,5 +1,9 @@
 # ay8910-rust
 
+> **Lineage:** ay8910-python → **ay8910-rust** ·
+> fixes start in ay8910-python and flow down by merges ·
+> [family charter](https://github.com/alewman/emulator-lineage/blob/main/docs/charter.md)
+
 General Instrument's **AY-3-8910** programmable sound generator and its relatives, the
 **AY-3-8912** and **8913**, Yamaha's **YM2149** and the sound half of **Sunsoft's 5B**,
 transcribed from [ay8910-python](https://github.com/alewman/ay8910-python) at `a3bb485` and
@@ -12,7 +16,8 @@ names and the same comments and citations. Nothing is redesigned; where Rust for
 difference the module header says what it is (summarised below). The parts are data on a
 `PSGVariant`, not branches, as there. The package is `ay8910-rust`, the crate
 `ay8910_rust`; it has no dependencies and is not on crates.io (use it by git revision or by
-path). Its first board is famicom-rust's mapper 69 (the Sunsoft 5B).
+path). Its first board is famicom-rust's mapper 69 (the Sunsoft 5B), with famicom-rust-fast; both
+pin this crate at `9b670a7`.
 
 ## Using the core
 
@@ -33,7 +38,7 @@ let levels: Vec<f64> = codes.iter().map(|[a, _, _]| YM2149.dac[*a as usize]).col
 
 ### For a board: the Sunsoft 5B
 
-What famicom-python's mapper 69 calls on ay8910-python, and so what famicom-rust will call:
+What famicom-python's mapper 69 calls on ay8910-python, and so what famicom-rust calls:
 
 ```rust
 use ay8910_rust::{PSG, SUNSOFT_5B};

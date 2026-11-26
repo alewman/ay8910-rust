@@ -1,8 +1,8 @@
 # Status
 
-2026-11-23. **The ladder passes: all five rungs.** The crate is proven identical to
-ay8910-python at the pin below on every stream listed. Not yet used by a board: famicom-rust's
-mapper 69 is its first consumer (a separate carry-down).
+2026-11-23 (the runs; this line rechecked 2026-11-25). **The ladder passes: all five rungs.**
+The crate is proven identical to ay8910-python at the pin below on every stream listed. Used by
+famicom-rust's and famicom-rust-fast's mapper 69, which pin this crate at `9b670a7`.
 
 Reference: ay8910-python `a3bb48511db96356581b010e87a6476eaa03e9bc` (its `main`, 2026-11-22),
 cloned into the git-ignored `external/ay8910-python` and installed, after uninstalling any
@@ -98,7 +98,7 @@ transcription, not tuned.
 | Sunsoft 5B at 1,789,773 Hz, polled as a board polls it (`tick`, `levels`, `mix` on a change) | **261 x real time** | 32.5 x |
 | AY-3-8910 at 1,773,400 Hz, `run` and `take_samples` | **77 x real time** | 3.9 x |
 
-The polled path is the one famicom-rust will use: at 261 x the 5B costs well under 1% of a
+The polled path is the one famicom-rust uses: at 261 x the 5B costs well under 1% of a
 real-time NES frame. (The two sides count `mix` calls differently: the Python script, like
 famicom-python, tests `levels()` by identity, which is a new tuple at every strobe; the Rust
 compares values.)
@@ -106,7 +106,7 @@ compares values.)
 ## The API a board uses
 
 The README's table maps ay8910-python's contract onto this crate. famicom-python's mapper 69
-calls, and so famicom-rust will call: `PSG::with_record(SUNSOFT_5B, false)`, `select(value)`
+calls, and so famicom-rust calls: `PSG::with_record(SUNSOFT_5B, false)`, `select(value)`
 on $C000-$DFFF, `write(value)` on $E000-$FFFF, `tick()` once per CPU cycle, `levels()` each
 cycle and `mix()` when the levels change, `reset()`; for a save state, the `serde` feature.
 
